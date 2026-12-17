@@ -72,19 +72,21 @@ function syncButtons(){
  $('qxAiOrder').disabled=!connected||busy;
 }
 async function control(action){
- if(busy)return;busy=true;syncButtons();
- try{await authenticate();const data=await request('/api/paper/'+action,{method:'POST'});setMessage(data.message||('Paper bot '+action+' confirmed.'));await refresh();}
+ if(busy)return;busy=true;syncButtons();let ok=false;
+ try{await authenticate();const data=await request('/api/paper/'+action,{method:'POST'});setMessage(data.message||('Paper bot '+action+' confirmed.'));ok=true;}
  catch(e){setMessage(e.message||'Paper bot action failed.');}
  finally{busy=false;syncButtons();}
+ if(ok)await refresh();
 }
 async function placeOrder(){
  if(busy)return;
  const asset=$('qxAiAsset').value.trim(),side=$('qxAiSide').value,notionalUsd=Number($('qxAiAmount').value);
  if(!asset||!Number.isFinite(notionalUsd)||notionalUsd<=0){setMessage('Enter a valid Solana token mint and USD amount.');return;}
- busy=true;syncButtons();
- try{await authenticate();const result=await request('/api/paper/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({asset,side,notionalUsd,idempotencyKey:crypto.randomUUID()})});setMessage('SIMULATED '+side.toUpperCase()+' recorded. No funds moved.');await refresh();}
+ busy=true;syncButtons();let ok=false;
+ try{await authenticate();await request('/api/paper/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({asset,side,notionalUsd,idempotencyKey:crypto.randomUUID()})});setMessage('SIMULATED '+side.toUpperCase()+' recorded. No funds moved.');ok=true;}
  catch(e){setMessage(e.message||'Paper order failed.');}
  finally{busy=false;syncButtons();}
+ if(ok)await refresh();
 }
 $('qxAiRefresh')?.addEventListener('click',refresh);
 $('qxAiToggle')?.addEventListener('click',()=>control($('qxAiToggle').dataset.action||'start'));
