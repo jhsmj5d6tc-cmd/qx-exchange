@@ -93,7 +93,7 @@ $('qxAiToggle')?.addEventListener('click',()=>control($('qxAiToggle').dataset.ac
 $('qxAiOrder')?.addEventListener('click',placeOrder);
 window.addEventListener('QXWalletChanged',event=>{
  const address=event.detail?.connected?String(event.detail.address||''):'';
- if(address!==sessionAddress){token=null;sessionAddress='';lastVersion=-1;}
+ if(address!==sessionAddress){const oldToken=token;token=null;sessionAddress='';lastVersion=-1;if(oldToken)fetch(API+'/api/auth/logout',{method:'POST',headers:{authorization:'Bearer '+oldToken,accept:'application/json'}}).catch(()=>{});}
  syncButtons();
  if(address&&document.getElementById('aiTraderPage')?.classList.contains('active'))refresh();
 });
