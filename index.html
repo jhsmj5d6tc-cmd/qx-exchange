@@ -3026,7 +3026,7 @@ async function qxExecuteJupiterRouterSwap(q){
   lookup.push(result.value);
  }
  const latest=await connection.getLatestBlockhash("confirmed");
- const budget=(build.computeBudgetInstructions||[]).map(qxBuildApiInstruction);
+ const budget=(build.computeBudgetInstructions||[]).map(qxBuildApiInstruction).filter(ix=>!(ix.programId?.equals?.(ComputeBudgetProgram.programId)&&ix.data?.[0]===2));
  const compile=(units)=>new VersionedTransaction(new TransactionMessage({payerKey:owner,recentBlockhash:latest.blockhash,instructions:[ComputeBudgetProgram.setComputeUnitLimit({units}),...budget,...all]}).compileToV0Message(lookup));
  let tx=compile(1400000);
  const simulation=await connection.simulateTransaction(tx,{commitment:"confirmed",sigVerify:false});
