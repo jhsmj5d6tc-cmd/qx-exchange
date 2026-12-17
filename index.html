@@ -250,6 +250,7 @@ button,select,input,textarea{touch-action:manipulation}button,.btn,.market-tab,.
 <button type="button" class="qx-nav-item" data-page="createPage">Create Token</button>
 <button type="button" class="qx-nav-item" data-page="launchPage">Launch Market</button>
 <button type="button" class="qx-nav-item" data-page="creatorPage">Creator Dashboard</button>
+<button type="button" class="qx-nav-item" data-page="aiTraderPage">AI Trader · Paper</button>
 </div>
 </div>
 <div class="qx-menu-area qx-preferences-area">
@@ -569,6 +570,45 @@ button,select,input,textarea{touch-action:manipulation}button,.btn,.market-tab,.
 </main>
 
 
+
+<main id="aiTraderPage" class="page">
+ <div class="market-heading"><h2>QX AI Trader</h2><span class="tag">PAPER MODE</span></div>
+ <section class="panel" style="max-width:820px;margin:0 auto 18px">
+  <div class="small" id="qxAiApiState">Checking QX AI Trader API…</div>
+  <div class="small" style="margin-top:8px">Connect your existing QX Solana wallet. The dashboard uses a separate signed session for your paper account. Paper orders are simulated only; no wallet funds are transferred.</div>
+  <div class="qx-ai-stats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px">
+   <div class="panel"><div class="small">PAPER EQUITY</div><strong id="qxAiEquity">—</strong></div>
+   <div class="panel"><div class="small">CASH</div><strong id="qxAiCash">—</strong></div>
+   <div class="panel"><div class="small">PROFIT / LOSS</div><strong id="qxAiPnl">—</strong></div>
+   <div class="panel"><div class="small">PAPER TRADES</div><strong id="qxAiTrades">—</strong></div>
+  </div>
+  <div class="wallet-summary"><span>BOT STATUS</span><strong id="qxAiBotState">Connect wallet first</strong></div>
+  <div class="toolbar" style="margin-top:12px">
+   <button class="btn primary" type="button" id="qxAiToggle" disabled>START BOT</button>
+   <button class="btn" type="button" id="qxAiRefresh" disabled>REFRESH</button>
+  </div>
+  <div class="message" id="qxAiMessage" role="status" aria-live="polite">Paper trading only. Connect your QX wallet to continue.</div>
+ </section>
+ <section class="panel" style="max-width:820px;margin:0 auto 18px">
+  <h3 style="margin:0 0 12px">Manual paper order</h3>
+  <label class="small" for="qxAiAsset">Solana token mint</label>
+  <input id="qxAiAsset" autocomplete="off" spellcheck="false" placeholder="Paste token mint address">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+   <div><label class="small" for="qxAiSide">Side</label><select id="qxAiSide"><option value="buy">BUY</option><option value="sell">SELL</option></select></div>
+   <div><label class="small" for="qxAiAmount">Amount (USD)</label><input id="qxAiAmount" type="number" min="1" max="10" step="0.01" value="5"></div>
+  </div>
+  <button class="btn primary" type="button" id="qxAiOrder" disabled style="margin-top:12px">SIMULATE ORDER</button>
+ </section>
+ <section class="panel" style="max-width:820px;margin:0 auto 40px">
+  <h3 style="margin:0 0 10px">Paper order history</h3>
+  <div id="qxAiHistory" class="small">No simulated orders yet.</div>
+ </section>
+ <style>
+ #aiTraderPage .qx-ai-order-row{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+ #aiTraderPage input,#aiTraderPage select{width:100%;min-height:42px;background:#0c0920;color:white;border:1px solid var(--line);border-radius:10px;padding:10px}
+ @media(max-width:520px){#aiTraderPage .toolbar{flex-wrap:wrap}#aiTraderPage .toolbar button{flex:1}}
+ </style>
+</main>
 
 <div class="ad-modal-backdrop" id="qxAlertModal" role="dialog" aria-modal="true" aria-labelledby="qxAlertTitle" style="display:none">
   <div class="ad-modal">
@@ -5296,5 +5336,6 @@ body.qx-token-open #detail .qx-trade-launch{display:grid!important;grid-template
 body.qx-token-open #detail .qx-full-dex-chart #detailChart{height:350px!important;min-height:280px!important}
 @media(max-width:760px){body.qx-token-open #detail .qx-full-dex-chart #detailChart{height:290px!important;min-height:250px!important}}
 </style>
+<script src="./qx-ai-trader.js" defer></script>
 </body>
 </html>
