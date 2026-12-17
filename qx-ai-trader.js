@@ -70,6 +70,7 @@ function syncButtons(){
  $('qxAiRefresh').disabled=!connected||busy;
  $('qxAiToggle').disabled=!connected||busy;
  $('qxAiOrder').disabled=!connected||busy;
+ if($('qxAiAnalyze'))$('qxAiAnalyze').disabled=!connected||busy;
 }
 async function control(action){
  if(busy)return;busy=true;syncButtons();let ok=false;
