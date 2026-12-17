@@ -575,7 +575,7 @@ button,select,input,textarea{touch-action:manipulation}button,.btn,.market-tab,.
  <div class="market-heading"><h2>QX AI Trader</h2><span class="tag">PAPER MODE</span></div>
  <section class="panel" style="max-width:820px;margin:0 auto 18px">
   <div class="small" id="qxAiApiState">Checking QX AI Trader API…</div>
-  <div class="small" style="margin-top:8px">Connect your existing QX Solana wallet. The dashboard uses a separate signed session for your paper account. Paper orders are simulated only; no wallet funds are transferred.</div>
+  <div class="small" style="margin-top:8px">Connect your existing QX Solana wallet. Paper orders use virtual funds only. The automatic paper strategy uses server-side market filters; AI analysis below is advisory and does not itself place orders.</div>
   <div class="qx-ai-stats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px">
    <div class="panel"><div class="small">PAPER EQUITY</div><strong id="qxAiEquity">—</strong></div>
    <div class="panel"><div class="small">CASH</div><strong id="qxAiCash">—</strong></div>
@@ -588,6 +588,11 @@ button,select,input,textarea{touch-action:manipulation}button,.btn,.market-tab,.
    <button class="btn" type="button" id="qxAiRefresh" disabled>REFRESH</button>
   </div>
   <div class="message" id="qxAiMessage" role="status" aria-live="polite">Paper trading only. Connect your QX wallet to continue.</div>
+ </section>
+ <section class="panel" style="max-width:820px;margin:0 auto 18px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="margin:0">AI market analysis</h3><span class="tag">ADVISORY ONLY</span></div>
+  <div style="margin:12px 0"><strong id="qxAiSignal">—</strong><div class="small" id="qxAiRisk" style="margin-top:6px">Risk: —</div><div class="small" id="qxAiReason" style="margin-top:8px">Run an AI assessment of the current internal market candidate.</div></div>
+  <button class="btn" type="button" id="qxAiAnalyze" disabled>RUN AI ANALYSIS</button>
  </section>
  <section class="panel" style="max-width:820px;margin:0 auto 18px">
   <h3 style="margin:0 0 12px">Manual paper order</h3>
