@@ -8,6 +8,7 @@ async function request(path,options={}){
  if(token)headers.authorization='Bearer '+token;
  const response=await fetch(API+path,{...options,headers,cache:'no-store'});
  const data=await response.json().catch(()=>({}));
+ if(response.status===401&&token){token=null;sessionAddress='';accountReadyFor='';lastVersion=-1;}
  if(!response.ok)throw new Error(data.message||data.error||('API '+response.status));
  return data;
 }
