@@ -91,6 +91,19 @@ async function placeOrder(){
 $('qxAiRefresh')?.addEventListener('click',refresh);
 $('qxAiToggle')?.addEventListener('click',()=>control($('qxAiToggle').dataset.action||'start'));
 $('qxAiOrder')?.addEventListener('click',placeOrder);
+$('qxAiAnalyze')?.addEventListener('click',async()=>{
+ if(busy)return;busy=true;syncButtons();$('qxAiAnalyze').disabled=true;$('qxAiSignal').textContent='ANALYZING…';
+ try{
+  await authenticate();
+  const result=await request('/api/ai/internal-scan',{method:'POST'});
+  $('qxAiSignal').textContent=String(result.decision||'—')+' · '+Number(result.confidence||0)+'%';
+  $('qxAiRisk').textContent='Risk: '+String(result.riskLevel||'—');
+  $('qxAiReason').textContent=String(result.reason||'No analysis details returned.');
+  setMessage('AI analysis complete. Advisory only — it did not place an order.');
+ }catch(e){$('qxAiSignal').textContent='UNAVAILABLE';$('qxAiRisk').textContent='';$('qxAiReason').textContent=e.message||'AI analysis unavailable.';}
+ finally{busy=false;syncButtons();$('qxAiAnalyze').disabled=!Boolean(currentWallet());}
+});
+
 window.addEventListener('QXWalletChanged',event=>{
  const address=event.detail?.connected?String(event.detail.address||''):'';
  if(address!==sessionAddress){const oldToken=token;token=null;sessionAddress='';lastVersion=-1;if(oldToken)fetch(API+'/api/auth/logout',{method:'POST',headers:{authorization:'Bearer '+oldToken,accept:'application/json'}}).catch(()=>{});}
